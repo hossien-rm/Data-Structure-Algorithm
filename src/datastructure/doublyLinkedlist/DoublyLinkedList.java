@@ -131,6 +131,7 @@ public class DoublyLinkedList {
         } else {
             Node newNode = new Node(value);
             Node before = get(index - 1);
+            // don't write  [Node after = get(index)]  because we consider big O .
             Node after = before.next;
             newNode.prev = before;
             newNode.next = after;
