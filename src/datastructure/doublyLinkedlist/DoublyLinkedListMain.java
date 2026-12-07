@@ -32,5 +32,24 @@ public class DoublyLinkedListMain {
         myDll2.remove(2);
         myDll2.remove(3);
         myDll2.printList();
+
+        DoublyLinkedList myDll3=new DoublyLinkedList(1);
+        myDll3.append(2);
+        myDll3.append(4);
+        myDll3.append(2);
+        myDll3.append(1);
+        System.out.println("Is Palindrome? "+ myDll3.isPalindrome());
+
+        myDll2.reverse();
+        myDll2.printList();
+
+        DoublyLinkedList myDll4=new DoublyLinkedList(3);
+        myDll4.append(8);
+        myDll4.append(5);
+        myDll4.append(10);
+        myDll4.append(2);
+        myDll4.append(1);
+        myDll4.partitionList(5);
+        myDll4.printList();
     }
 }

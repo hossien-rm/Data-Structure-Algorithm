@@ -166,6 +166,64 @@ public class DoublyLinkedList {
         length--;
     }
 
+    public boolean isPalindrome() {
+        if (length <= 1) return true;
+
+        Node forward = head;
+        Node backward = tail;
+        for (int i = 0; i < length / 2; i++) {
+            if (forward.value != backward.value) return false;
+            forward = forward.next;
+            backward = backward.prev;
+        }
+        return true;
+    }
+
+    public void reverse() {
+        Node current = head;
+        Node temp = null;
+        while (current != null) {
+            temp = current.prev;
+            current.prev = current.next;
+            current.next = temp;
+            current = current.prev;
+        }
+        temp = head;
+        head = tail;
+        tail = temp;
+    }
+
+    public void partitionList(int x) {
+        Node d1 = new Node(0);
+        Node d2 = new Node(0);
+        Node prev1 = d1;
+        Node prev2 = d2;
+        Node current = head;
+        while (current != null) {
+            if (current.value < x) {
+                prev1.next = current;
+                current.prev = prev1;
+                prev1 = current;
+            } else {
+                prev2.next = current;
+                current.prev = prev2;
+                prev2 = current;
+            }
+            current = current.next;
+        }
+
+        prev2.next = null;
+        prev1.next = d2.next;
+        if (d2.next != null) {
+            d2.next.prev = prev1;
+        }
+        head = d1.next;
+        if (head != null) {
+            head.prev = null;
+        }
+
+    }
+
     public int getHead() {
         return head.value;
     }
