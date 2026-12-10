@@ -26,6 +26,24 @@ public class Main {
 
         System.out.println(ImplementStackByArrayList.reverseString("Shayan"));
 
+        System.out.println(ImplementStackByArrayList.isBalancedParentheses("(())"));
+
+        ImplementStackByArrayList stack1=new ImplementStackByArrayList();
+        stack1.push(1);
+        stack1.push(3);
+        stack1.push(2);
+        stack1.push(4);
+        stack1.printStack();
+        ImplementStackByArrayList.sort(stack1);
+        stack1.printStack();
+
+        MyQueue myQueue=new MyQueue();
+        myQueue.enqueueWithStack(1);
+        myQueue.enqueueWithStack(2);
+        myQueue.enqueueWithStack(3);
+        myQueue.enqueueWithStack(4);
+        System.out.println(myQueue);
+
 
     }
 }

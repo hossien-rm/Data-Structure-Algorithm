@@ -23,6 +23,14 @@ public class ImplementStackByArrayList {
         return stackArrayList.removeLast();
     }
 
+    public <T> T peek() {
+        if (stackArrayList.isEmpty()) {
+            return null;
+        } else {
+            return (T) stackArrayList.getLast();
+        }
+    }
+
 
     public void printStack() {
         System.out.print("[ ");
@@ -31,6 +39,37 @@ public class ImplementStackByArrayList {
         }
         System.out.println("]");
     }
+
+    public static boolean isBalancedParentheses(String parentheses) {
+        ImplementStackByArrayList stack = new ImplementStackByArrayList();
+
+        for (char c : parentheses.toCharArray()) {
+            if (c == '(') {
+                stack.push(c);
+            } else if (c == ')') {
+                if (stack.isEmpty() || !Character.valueOf('(').equals(stack.pop())) {
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void sort(ImplementStackByArrayList stack) {
+        ImplementStackByArrayList newStack = new ImplementStackByArrayList();
+        while (!stack.isEmpty()) {
+            Integer temp = (Integer) stack.pop();
+            while (!newStack.isEmpty() && (Integer) newStack.peek() > temp) {
+                stack.push(newStack.pop());
+            }
+            newStack.push(temp);
+        }
+        while (!newStack.isEmpty()) {
+            stack.push(newStack.pop());
+        }
+    }
+
+
 
     public static String reverseString(String word) {
         ImplementStackByArrayList stack = new ImplementStackByArrayList();

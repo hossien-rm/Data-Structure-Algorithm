@@ -29,6 +29,12 @@ public class Stack {
         System.out.println("]");
     }
 
+    public boolean isEmpty(){
+        if( top == null)
+            return true;
+        return false;
+    }
+
     public void push(int value) {
         Node newNode = new Node(value);
         if (height == 0) {
